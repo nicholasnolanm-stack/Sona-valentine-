@@ -5,15 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For My Sona ❤️</title>
 
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
 <style>
 body{
 margin:0;
-font-family: 'Segoe UI', sans-serif;
-background:#ffe6e6;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fff1f2,#ffe4e6);
+color:#5a2a2a;
 overflow:hidden;
 }
 
-/* PAGE SYSTEM */
+/* Pages */
 .page{
 position:absolute;
 width:100%;
@@ -23,176 +27,171 @@ justify-content:center;
 align-items:center;
 flex-direction:column;
 text-align:center;
-padding:20px;
+padding:25px;
 box-sizing:border-box;
+animation:fade 1.2s ease;
 }
 
 .page.active{display:flex;}
 
-/* HERO IMAGE */
-.hero{
-width:260px;
-border-radius:20px;
-box-shadow:0 10px 30px rgba(0,0,0,0.2);
-margin-bottom:20px;
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
 }
 
-/* MEMORY IMAGES */
-.memory-img{
-width:220px;
-border-radius:15px;
-margin:15px 0;
+/* Headings */
+h1{
+font-family:'Great Vibes',cursive;
+font-size:48px;
+margin-bottom:10px;
+color:#b03060;
 }
 
-/* TEXT */
-h1{color:#cc0066;}
 p{
 max-width:500px;
-line-height:1.6;
-color:#4d004d;
-font-size:18px;
+line-height:1.7;
+font-size:17px;
 }
 
-/* NEXT BUTTON */
+/* Image Style */
+.hero, .memory-img{
+width:250px;
+border-radius:18px;
+margin:15px 0;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+animation:zoom 1.5s ease;
+}
+
+@keyframes zoom{
+from{transform:scale(0.92); opacity:0;}
+to{transform:scale(1); opacity:1;}
+}
+
+/* Button */
 .next{
 position:absolute;
-bottom:25px;
-right:25px;
-padding:12px 20px;
-background:#ff4d6d;
+bottom:30px;
+right:30px;
+padding:10px 18px;
 border:none;
-border-radius:25px;
+border-radius:20px;
+background:#e75480;
 color:white;
-font-size:16px;
+font-size:14px;
 cursor:pointer;
 }
 
-/* FALLING PETALS */
-.petal{
+/* Floating hearts */
+.heart{
 position:fixed;
-top:-10px;
-width:10px;
-height:10px;
-background:#ff99aa;
-border-radius:50%;
-animation:fall linear infinite;
-opacity:0.7;
+font-size:14px;
+color:#ff8fa3;
+animation:float 6s linear infinite;
 }
 
-@keyframes fall{
-to{
-transform:translateY(110vh) rotate(360deg);
-}
-}
-
-/* TEDDY DECOR */
-.teddy{
-position:absolute;
-width:60px;
-opacity:0.9;
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
 }
 </style>
 </head>
 
 <body>
 
-<!-- PETALS -->
 <script>
-for(let i=0;i<25;i++){
-let p=document.createElement("div");
-p.className="petal";
-p.style.left=Math.random()*100+"vw";
-p.style.animationDuration=(Math.random()*3+4)+"s";
-p.style.width=p.style.height=(Math.random()*8+6)+"px";
-document.body.appendChild(p);
+for(let i=0;i<15;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+4)+"s";
+h.innerHTML="❤";
+document.body.appendChild(h);
 }
 </script>
 
 <!-- PAGE 1 -->
 <div class="page active">
 <img src="hero.jpg" class="hero">
-<h1>For My Sona ❤️</h1>
-<p>Tap to begin…</p>
-<button class="next" onclick="nextPage()">Start →</button>
+<h1>For My Sona</h1>
+<p>There’s something I wanted you to open… slowly.</p>
+<button class="next" onclick="nextPage()">start →</button>
 </div>
 
 <!-- PAGE 2 MESSAGE -->
 <div class="page">
 <h1>Happy Valentine's Day</h1>
 <p id="typed"></p>
-<button class="next" onclick="nextPage()">Next →</button>
+<button class="next" onclick="nextPage()">continue →</button>
+</div>
+
+<!-- OUR MEMORIES INTRO -->
+<div class="page">
+<h1>Our Memories</h1>
+<p>Every moment with you quietly became a story worth keeping.</p>
+<button class="next" onclick="nextPage()">begin →</button>
 </div>
 
 <!-- MEMORY 1 -->
 <div class="page">
 <h1>6th October 2024</h1>
 <p>The day we finally accepted our feelings for each other.
-The day that changed my whole life.
-I’m still grateful that I met you.</p>
-<button class="next" onclick="nextPage()">Next →</button>
+The day that changed my whole life.</p>
+<button class="next" onclick="nextPage()">turn page →</button>
 </div>
 
 <!-- MEMORY 2 -->
 <div class="page">
-<h1>15th October 2024</h1>
 <img src="p1.jpg" class="memory-img">
-<p>Our first kalesh 🤣
-It was intense… but somehow everything worked out.
-Luck really was on our side.</p>
-<button class="next" onclick="nextPage()">Next →</button>
+<h1>15th October 2024</h1>
+<p>Our first kalesh 🤣  
+Somehow everything worked out… and we never let go.</p>
+<button class="next" onclick="nextPage()">turn page →</button>
 </div>
 
 <!-- MEMORY 3 -->
 <div class="page">
-<h1>15th January 2025</h1>
 <img src="p2.jpg" class="memory-img">
-<p>The most intense moment.
-Yes I was upset.
+<h1>15th January 2025</h1>
+<p>The most intense moment.  
 But leaving you was never even an option.</p>
-<button class="next" onclick="nextPage()">Next →</button>
+<button class="next" onclick="nextPage()">turn page →</button>
 </div>
 
 <!-- MEMORY 4 -->
 <div class="page">
-<h1>14th February 2025</h1>
 <img src="p3.jpg" class="memory-img">
-<p>Our first Valentine together.
-I still read those messages sometimes.</p>
-<button class="next" onclick="nextPage()">Next →</button>
+<h1>14th February 2025</h1>
+<p>Our first Valentine together.  
+I still revisit those words sometimes.</p>
+<button class="next" onclick="nextPage()">turn page →</button>
 </div>
 
 <!-- MEMORY 5 -->
 <div class="page">
-<h1>23rd May 2025</h1>
 <img src="p4.jpg" class="memory-img">
-<p>Your first birthday with me.
-Seeing you happy that day meant everything.</p>
-<button class="next" onclick="nextPage()">Next →</button>
+<h1>23rd May 2025</h1>
+<p>Seeing you smile that day meant everything.</p>
+<button class="next" onclick="nextPage()">turn page →</button>
 </div>
 
-<!-- FINAL PAGE -->
+<!-- FINAL -->
 <div class="page">
-<h1>For The Next 2 Months…</h1>
+<h1>For The Next Two Months</h1>
 <p>
-We won’t be together physically…<br>
+We won’t be together physically…  
 but I’m still with you.<br><br>
 
-Eat well.<br>
-Sleep properly.<br>
-Study hard.<br>
-Take care of yourself.<br><br>
+Eat well. Sleep on time. Study hard.<br>
+And don’t let stress steal your smile.<br><br>
 
-Don’t let pressure steal your smile.<br>
-This is just a small obstacle.<br><br>
+This is just a small pause in our journey.<br>
+I’ll be waiting right here.<br><br>
 
-I’ll miss you every day.<br>
-I’ll love you every day.<br><br>
+I miss you.  
+I love you.  
+I am yours.<br><br>
 
-I am yours.<br>
-And you are mine.<br><br>
-
-Come back to me smiling.<br>
-I’ll be waiting. ❤️
+Come back to me smiling.
 </p>
 </div>
 
@@ -208,7 +207,7 @@ pages[current].classList.add("active");
 }
 }
 
-/* TYPING EFFECT */
+/* typing effect */
 const msg=`To the girl who has my whole heart,
 
 Happy Valentine's Day my dear.
@@ -224,7 +223,7 @@ function type(){
 if(i<msg.length){
 document.getElementById("typed").innerHTML+=msg.charAt(i);
 i++;
-setTimeout(type,40);
+setTimeout(type,38);
 }
 }
 type();
