@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sona ❤️</title>
+
+<style>
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background:#ffe6e6;
+overflow:hidden;
+}
+
+/* PAGE SYSTEM */
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+box-sizing:border-box;
+}
+
+.page.active{display:flex;}
+
+/* HERO IMAGE */
+.hero{
+width:260px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+margin-bottom:20px;
+}
+
+/* MEMORY IMAGES */
+.memory-img{
+width:220px;
+border-radius:15px;
+margin:15px 0;
+}
+
+/* TEXT */
+h1{color:#cc0066;}
+p{
+max-width:500px;
+line-height:1.6;
+color:#4d004d;
+font-size:18px;
+}
+
+/* NEXT BUTTON */
+.next{
+position:absolute;
+bottom:25px;
+right:25px;
+padding:12px 20px;
+background:#ff4d6d;
+border:none;
+border-radius:25px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* FALLING PETALS */
+.petal{
+position:fixed;
+top:-10px;
+width:10px;
+height:10px;
+background:#ff99aa;
+border-radius:50%;
+animation:fall linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* TEDDY DECOR */
+.teddy{
+position:absolute;
+width:60px;
+opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PETALS -->
+<script>
+for(let i=0;i<25;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=(Math.random()*3+4)+"s";
+p.style.width=p.style.height=(Math.random()*8+6)+"px";
+document.body.appendChild(p);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="page active">
+<img src="hero.jpg" class="hero">
+<h1>For My Sona ❤️</h1>
+<p>Tap to begin…</p>
+<button class="next" onclick="nextPage()">Start →</button>
+</div>
+
+<!-- PAGE 2 MESSAGE -->
+<div class="page">
+<h1>Happy Valentine's Day</h1>
+<p id="typed"></p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- MEMORY 1 -->
+<div class="page">
+<h1>6th October 2024</h1>
+<p>The day we finally accepted our feelings for each other.
+The day that changed my whole life.
+I’m still grateful that I met you.</p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- MEMORY 2 -->
+<div class="page">
+<h1>15th October 2024</h1>
+<img src="p1.jpg" class="memory-img">
+<p>Our first kalesh 🤣
+It was intense… but somehow everything worked out.
+Luck really was on our side.</p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- MEMORY 3 -->
+<div class="page">
+<h1>15th January 2025</h1>
+<img src="p2.jpg" class="memory-img">
+<p>The most intense moment.
+Yes I was upset.
+But leaving you was never even an option.</p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- MEMORY 4 -->
+<div class="page">
+<h1>14th February 2025</h1>
+<img src="p3.jpg" class="memory-img">
+<p>Our first Valentine together.
+I still read those messages sometimes.</p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- MEMORY 5 -->
+<div class="page">
+<h1>23rd May 2025</h1>
+<img src="p4.jpg" class="memory-img">
+<p>Your first birthday with me.
+Seeing you happy that day meant everything.</p>
+<button class="next" onclick="nextPage()">Next →</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="page">
+<h1>For The Next 2 Months…</h1>
+<p>
+We won’t be together physically…<br>
+but I’m still with you.<br><br>
+
+Eat well.<br>
+Sleep properly.<br>
+Study hard.<br>
+Take care of yourself.<br><br>
+
+Don’t let pressure steal your smile.<br>
+This is just a small obstacle.<br><br>
+
+I’ll miss you every day.<br>
+I’ll love you every day.<br><br>
+
+I am yours.<br>
+And you are mine.<br><br>
+
+Come back to me smiling.<br>
+I’ll be waiting. ❤️
+</p>
+</div>
+
+<script>
+let current=0;
+const pages=document.querySelectorAll(".page");
+
+function nextPage(){
+pages[current].classList.remove("active");
+current++;
+if(current<pages.length){
+pages[current].classList.add("active");
+}
+}
+
+/* TYPING EFFECT */
+const msg=`To the girl who has my whole heart,
+
+Happy Valentine's Day my dear.
+Every day with you feels like a celebration.
+
+You're my pasandida aurat.
+
+Thank you for being in my life
+and making it happier than ever.`;
+
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("typed").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+</script>
+
+</body>
+</html>
